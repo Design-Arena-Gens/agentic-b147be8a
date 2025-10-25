@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Pastel theme variables */
+:root {
+  --background: #fffdf9; /* cream */
+  --foreground: #2b2b2b;
+  --pastel-pink: #ffd6e7;
+  --pastel-blue: #d6ecff;
+  --pastel-cream: #fff4e6;
+  --accent: #f28db2; /* stronger pink for accents */
+  --accent-contrast: #1f1f1f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-pastel-pink: var(--pastel-pink);
+  --color-pastel-blue: var(--pastel-blue);
+  --color-pastel-cream: var(--pastel-cream);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-playfair);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e0e0e;
+    --foreground: #ededed;
+    --pastel-pink: #4a2e38;
+    --pastel-blue: #223041;
+    --pastel-cream: #2b241d;
+    --accent: #ff9dc1;
+    --accent-contrast: #0e0e0e;
+  }
+}
+
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Focus styles for accessibility */
+:where(a, button, input, select, textarea) {
+  outline-color: var(--accent);
+}
+
+/* Utility classes */
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
